@@ -166,7 +166,7 @@ function CampoArquivo({ field, valor, onChange, cor, enviarPdf }: { field: Field
 
   const enviar = async (file: File) => {
     const tipos = pdf ? ["application/pdf"] : ["image/jpeg", "image/png", "image/webp", "image/jpg"];
-    const limite = pdf ? 20 : 2;
+    const limite = pdf ? 120 : 2;
     if (!tipos.includes(file.type)) return toast.error(pdf ? "Envie um arquivo em PDF." : "Envie uma imagem JPG, PNG ou WebP.");
     if (file.size > limite * MB) return toast.error(`O arquivo passa do limite de ${limite} MB.`);
     setEnviando(true);
@@ -244,7 +244,7 @@ function CampoArquivo({ field, valor, onChange, cor, enviarPdf }: { field: Field
         >
           {enviando ? <Loader2 className="w-6 h-6 mx-auto animate-spin text-muted-foreground" aria-hidden /> : <Upload className="w-6 h-6 mx-auto text-muted-foreground" aria-hidden />}
           <span className="block text-sm font-semibold text-foreground mt-1.5">{enviando ? "Enviando..." : "Clique para escolher ou arraste o arquivo aqui"}</span>
-          <span className="block text-xs text-muted-foreground mt-0.5">{pdf ? "PDF de até 20 MB" : "JPG, PNG ou WebP de até 2 MB"}</span>
+          <span className="block text-xs text-muted-foreground mt-0.5">{pdf ? "PDF de até 120 MB" : "JPG, PNG ou WebP de até 2 MB"}</span>
         </button>
       )}
     </div>
